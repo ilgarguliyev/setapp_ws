@@ -1,0 +1,211 @@
+@font-face {
+    font-family: 'Arial';
+    src: url('../fonts/ArialMT.eot');
+    src: url('../fonts/ArialMT.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/ArialMT.woff2') format('woff2'),
+        url('../fonts/ArialMT.woff') format('woff'),
+        url('../fonts/ArialMT.ttf') format('truetype'),
+        url('../fonts/ArialMT.svg#ArialMT') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+*{
+    list-style-type: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    padding:0;
+    margin:0;
+}
+
+body{
+    font-family:"Arial", sans-serif;
+    font-style:normal;
+}
+
+.login{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.login .login-container{
+    align-self: center;
+    justify-self: center;
+    padding: 10px 10px 0 10px;
+}
+
+.login .login-content{
+    color: #909090;
+    display: grid;
+    gap: 25px;
+    font-size: 14px;
+}
+
+.login .login-content h2{
+    color: #03014C;
+    font-size:40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.login .login-content form{
+    display: grid;
+    gap: 25px;
+}
+
+.login .login-content form .input-box{
+    display: grid;
+    min-width: 400px;
+}
+
+.login .login-content form .input-box input{
+    border: none;
+    border-bottom: 1px solid #909090;
+    padding: 10px;
+    outline: none;
+    background: none;
+}
+
+.login .login-content form .input-box input::placeholder{
+    color: #888888;;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.login .login-content form .input-box .password{
+    background-image: url(images/eyes.png);
+    background-repeat: no-repeat;
+    background-clip: padding-box;
+    background-position: right center;
+    cursor: pointer;
+}
+
+.login .login-content form button{
+    background-color: #601853;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.login .login-content form button:focus{
+    outline: none;
+}
+
+.login .login-image{
+    background-color: #EFEFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.login .login-image img{
+    height:570px;
+}
+
+.login .alert{
+    text-align: center;
+}
+
+.login .alert p{
+    margin: 0;
+}
+
+@media screen and (max-width: 1330px){
+    .login .login-image {
+        height: auto;
+    }
+
+    .login .login-image img{
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 992px){
+    main{
+        overflow: hidden;
+    }
+
+    .login .login-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .login .login-content{
+        font-size: 12px;
+        gap: 35px;
+    }
+
+    .login .login-content h2 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .login .login-content form {
+        gap:30px;
+    }
+
+    .login .login-content form .input-box input::placeholder{
+        font-size: 14px;
+    }
+
+    .login .login-content form button{
+        font-size: 14px;
+        padding: 15px 0;
+    }
+
+    .login .login-image {
+        height: auto;
+        align-items: unset;
+    }
+}
+
+@media screen and (max-width: 600px){
+    main{
+        overflow: hidden;
+    }
+    
+    .login{
+        grid-template-columns: unset;
+        gap:25px;
+    }
+
+    .login .login-content{
+        font-size: 12px;
+        gap: 35px;
+    }
+
+    .login .login-content h2 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .login .login-content form {
+        gap:30px;
+    }
+
+    .login .login-content form .input-box input::placeholder{
+        font-size: 14px;
+    }
+
+    .login .login-content form button{
+        font-size: 14px;
+        padding: 15px 0;
+    }
+
+    .login .login-image {
+        height: auto;
+        align-items: unset;
+    }
+
+    .login .login-image img{
+        height: auto;
+        width: 100%;
+    }
+}

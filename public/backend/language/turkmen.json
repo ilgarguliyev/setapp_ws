@@ -1,0 +1,19 @@
+{
+    "emptyTable": "Tablisada maglumat ýok",
+    "info": "_TOTAL_ ýazgylaryň _START_-dan _END_ ýazgylaryny görkezmek",
+    "infoEmpty": "0-dan 0-a çenli ýazgylary görkezmek",
+    "infoFiltered": "(_MAX_ ýazgylaryndan saýlandy)",
+    "infoThousands": " ",
+    "lengthMenu": "_MENU_ ýazgylaryny görkez",
+    "loadingRecords": "Adingüklemek...",
+    "processing": "Gaýtadan işlemek...",
+    "search": "Gözlemek:",
+    "thousands": " ",
+    "zeroRecords": "Hiç hili ýazgy tapylmady",
+    "paginate": {
+        "first": "ilki bilen",
+        "previous": "Öňki",
+        "next": "Mundan başga-da",
+        "last": "Iň soňky"
+    }
+} 

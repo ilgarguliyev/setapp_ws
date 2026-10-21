@@ -1,0 +1,17 @@
+{
+  "name": "Setapp",
+  "short_name": "Setapp",
+  "description": "Setapp — Hotel Management System",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b1a",
+  "theme_color": "#601853",
+  "icons": [
+    { "src": "/public/favicon.ico", "sizes": "48x48", "type": "image/x-icon" },
+    { "src": "/public/apple-touch-icon.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "/public/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/public/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

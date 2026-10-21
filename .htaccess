@@ -1,0 +1,95 @@
+RewriteEngine On
+# File modified on Mon May 23 04:11:41 2016 by server
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# File modified on Sat Jul  1 11:44:11 2017 by server
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# php_value upload_max_filesize 100M
+
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# php_value post_max_size 100M
+
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# php_value max_execution_time 0
+
+# For security reasons, mod_php is not used on this server. Use a php.ini file for php directives
+# php_value max_input_time 0
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    ExpiresByType text/css                  "access plus 1 year"
+    ExpiresByType application/javascript    "access plus 1 year"
+    ExpiresByType text/javascript           "access plus 1 year"
+
+    ExpiresByType font/woff2                "access plus 1 year"
+    ExpiresByType font/woff                 "access plus 1 year"
+    ExpiresByType application/font-woff2    "access plus 1 year"
+    ExpiresByType application/font-woff     "access plus 1 year"
+    ExpiresByType application/x-font-ttf    "access plus 1 year"
+    ExpiresByType application/vnd.ms-fontobject "access plus 1 year"
+
+    ExpiresByType image/svg+xml             "access plus 6 months"
+    ExpiresByType image/webp                "access plus 6 months"
+    ExpiresByType image/avif                "access plus 6 months"
+    ExpiresByType image/png                 "access plus 6 months"
+    ExpiresByType image/jpeg                "access plus 6 months"
+    ExpiresByType image/gif                 "access plus 6 months"
+    ExpiresByType image/x-icon              "access plus 6 months"
+    ExpiresByType image/vnd.microsoft.icon  "access plus 6 months"
+
+    ExpiresByType text/html                 "access plus 0 seconds"
+    ExpiresByType application/xml           "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2?|ttf|eot|otf)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(svg|webp|avif|png|jpe?g|gif|ico)$">
+        Header set Cache-Control "public, max-age=15552000"
+    </FilesMatch>
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml application/rss+xml application/atom+xml
+    AddOutputFilterByType DEFLATE font/woff font/woff2 application/font-woff application/font-woff2
+</IfModule>
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Force non-www (setapp.az canonical host)
+RewriteCond %{HTTP_HOST} ^www\.setapp\.az$ [NC]
+RewriteRule ^(.*)$ https://setapp.az/$1 [R=301,L]
+
+# Strip default-language prefix (/az/* → /*) to avoid duplicate content
+RewriteCond %{REQUEST_URI} ^/az/(.*)$ [NC]
+RewriteRule ^az/(.*)$ /$1 [R=301,L]
+RewriteRule ^az/?$ / [R=301,L]
+
+# Remove trailing slash (except for root) to avoid duplicate content
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# noindex dashboard regardless of robots.txt
+<IfModule mod_headers.c>
+    <FilesMatch "^dashboard">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
+</IfModule>
+
+RewriteCond %{REQUEST_URI} ^/c_system.*
+RewriteRule ^(.*)$ index.php?/$1 [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?/$1 [L]

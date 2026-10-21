@@ -1,0 +1,6 @@
+Options -ExecCGI
+AddType text/plain .php .phtml .phar .phps .pl .py .cgi .sh .asp .aspx .jsp
+
+<FilesMatch "\.(php|phtml|phar|phps|pl|py|cgi|sh|asp|aspx|exe|jsp)$">
+    Require all denied
+</FilesMatch>
