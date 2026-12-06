@@ -1209,8 +1209,9 @@ section{ padding: 90px 0; position: relative; }
 }
 
 /* Breadcrumb */
-.breadcrumb-nav{ padding:14px 0 0; }
-.breadcrumb-nav .breadcrumb{ list-style:none; margin:0; padding:10px 14px; display:flex; flex-wrap:wrap; gap:6px; font-size:13px; color:rgba(255,255,255,.72); background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px; backdrop-filter:blur(6px); }
+.breadcrumb-nav{ padding-top:14px; }
+.breadcrumb-nav .breadcrumb{ list-style:none; margin:0; padding:10px 14px; display:flex; flex-wrap:wrap; gap:6px; font-size:13px; color:rgba(255,255,255,.72); background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px; backdrop-filter:blur(6px); min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+.breadcrumb-nav .breadcrumb-item{ min-width:0; }
 .breadcrumb-nav .breadcrumb-item{ display:inline-flex; align-items:center; }
 .breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before{ content:"/"; margin:0 8px; opacity:.5; }
 .breadcrumb-nav .breadcrumb-item a{ color:inherit; text-decoration:none; opacity:.85; }

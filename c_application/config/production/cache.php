@@ -1,2 +1,2 @@
 <?php
-$config['cache'] = '?V=2.0.0';
+$config['cache'] = '?V=2.0.1';
