@@ -47,8 +47,7 @@ class Sitemap extends MY_Controller {
         $defaultLastmod = date('c', $appMtime ?: time());
 
         $xml  = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-              . 'xmlns:xhtml="http://www.w3.org/1999/xhtml">'."\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
 
         foreach($staticPaths as $path => $meta){
             list($priority, $changefreq) = $meta;
@@ -95,16 +94,6 @@ class Sitemap extends MY_Controller {
         $out .= '    <lastmod>'.$lastmod.'</lastmod>'."\n";
         $out .= '    <changefreq>'.$changefreq.'</changefreq>'."\n";
         $out .= '    <priority>'.$priority.'</priority>'."\n";
-        foreach($codes as $alt){
-            if(!isset($pathsByLang[$alt])) continue;
-            $altLoc = $this->urlFor($alt, $defaultCode, $pathsByLang[$alt]);
-            $out .= '    <xhtml:link rel="alternate" hreflang="'.$alt.'" href="'
-                  . htmlspecialchars($altLoc, ENT_XML1).'" />'."\n";
-        }
-        if(isset($pathsByLang[$defaultCode])){
-            $out .= '    <xhtml:link rel="alternate" hreflang="x-default" href="'
-                  . htmlspecialchars($this->urlFor($defaultCode, $defaultCode, $pathsByLang[$defaultCode]), ENT_XML1).'" />'."\n";
-        }
         $out .= '  </url>'."\n";
 
         return $out;
