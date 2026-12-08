@@ -9,15 +9,11 @@ class Sitemap extends MY_Controller {
     }
 
     public function index(){
-        while(ob_get_level() > 0){
-            ob_end_clean();
-        }
-        if(function_exists('header_remove')){
-            header_remove('Content-Type');
-            header_remove('X-Powered-By');
-        }
-        header('Content-Type: application/xml; charset=utf-8');
-        header('Cache-Control: public, max-age=3600');
+        $this->output->set_content_type('application/xml; charset=utf-8');
+        $this->output->set_header('X-Robots-Tag: noindex');
+        $this->output->set_header('Cache-Control: public, max-age=3600');
+        $this->output->set_header('Pragma: cache');
+        $this->output->set_header('Expires: '.gmdate('D, d M Y H:i:s', time() + 3600).' GMT');
 
         $languages = $this->Crud_model->getAllActiveLanguage();
 
@@ -81,10 +77,9 @@ class Sitemap extends MY_Controller {
             }
         }
 
-        $xml .= '</urlset>';
+        $xml .= '</urlset>'."\n";
 
-        echo $xml;
-        exit;
+        $this->output->set_output($xml);
     }
 
     /**
