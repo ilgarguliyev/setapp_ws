@@ -41,7 +41,7 @@
 <section class="page-hero">
     <div class="container">
         <span class="eyebrow reveal"><?= label('nav_modules') ?></span>
-        <h1 class="reveal"><?= htmlspecialchars($module['name']) ?></h1>
+        <h1 class="reveal"><?= htmlspecialchars(!empty($module['meta_title']) ? $module['meta_title'] : $module['name']) ?></h1>
         <p class="reveal"><?= htmlspecialchars($module['description']) ?></p>
         <div class="hero-cta reveal">
             <a href="<?= flink('contact') ?>" class="btn-primary"><?= label('cta_contact_us') ?> <i class="fas fa-arrow-right"></i></a>
